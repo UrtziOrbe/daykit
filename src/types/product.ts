@@ -24,3 +24,10 @@ export type ProductUnit = {
   productId: string;
   status: UnitStatus;
 };
+
+export type InventorySummary = Product & {
+  totalStock: number,
+  availableStock: number,
+  rentedStock: number,
+  maintenanceStock: number 
+}
