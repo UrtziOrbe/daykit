@@ -1,10 +1,11 @@
+import DashboardLayout from "./layouts/DashboardLayout";
+import InventoryPage from "./pages/InventoryPage";
 
 function App() {
   return (
-    <main>
-      <h1>DayKit</h1>
-      <p>More plans. Less clutter.</p>
-    </main>
+    <DashboardLayout>
+      <InventoryPage />
+    </DashboardLayout>
   );
 }
 

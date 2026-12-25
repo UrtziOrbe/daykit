@@ -25,9 +25,11 @@ export type ProductUnit = {
   status: UnitStatus;
 };
 
-export type InventorySummary = Product & {
+export type InventoryStatsData = {
   totalStock: number,
   availableStock: number,
   rentedStock: number,
-  maintenanceStock: number 
+  maintenanceStock: number,
 }
+
+export type InventorySummary = Product & InventoryStatsData;
