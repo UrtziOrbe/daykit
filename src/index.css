@@ -1,9 +1,125 @@
+:root {
+  color-scheme: light;
 
-* {
+  /* Colors */
+  --color-primary: #21483b;
+  --color-accent: #f7b766;
+  --color-accent-text: #203a31;
+  --color-background: #f6f4eb;
+  --color-surface: #ffffff;
+  --color-border: #dfe4da;
+  --color-text: #203a31;
+  --color-text-muted: #64736b;
+
+  --color-sidebar: #21483b;
+  --color-sidebar-text: #ffffff;
+
+  /* Inventory status */
+  --color-available: #24734f;
+  --color-rented: #345f92;
+  --color-maintenance: #a14c29;
+  --color-unavailable: #96621e;
+  --color-focus: #345f92;
+
+  --font-body: "Inter Variable", sans-serif;
+
+  /* Layout */
+  --sidebar-width: 240px;
+  --content-max-width: 1440px;
+  --content-padding: clamp(16px, 3vw, 48px);
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --shadow-card: 0 2px 6px rgba(32, 58, 49, 0.06);
+}
+
+/* Charcoal Forest */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-primary: #83d6a9;
+  --color-background: #171a19;
+  --color-surface: #232725;
+  --color-border: #363d39;
+  --color-text: #f1f4f2;
+  --color-text-muted: #a6b0ab;
+
+  --color-sidebar: #173b30;
+  --color-sidebar-text: #f1f4f2;
+
+  --color-available: #83d6a9;
+  --color-rented: #93bdf0;
+  --color-maintenance: #f5ad86;
+  --color-unavailable: #f7b766;
+  --color-focus: #93bdf0;
+
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-body {
+* {
   margin: 0;
-  font-family: Arial, sans-serif;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Accessibility */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-accent-text);
 }

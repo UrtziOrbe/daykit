@@ -1,0 +1,76 @@
+.inventory-card {
+    display: flex;
+    flex-direction: column;
+
+    padding: 16px;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+
+    overflow-wrap: anywhere;
+}
+
+.inventory-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.inventory-card__name {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.inventory-card__category {
+    margin-top: 4px;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    text-transform: capitalize;
+}
+
+.inventory-card__price {
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.inventory-card__divider {
+    margin: 16px 0;
+    border: 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.inventory-card__stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.inventory-card__stats dt {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+}
+
+.inventory-card__stats dd {
+    margin-top: 4px;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.inventory-card__value--available {
+    color: var(--color-available);
+}
+
+.inventory-card__value--rented {
+    color: var(--color-rented);
+}
+
+.inventory-card__value--maintenance {
+    color: var(--color-maintenance);
+}

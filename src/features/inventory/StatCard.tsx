@@ -1,10 +1,12 @@
+import "./StatCard.css";
 
 type StatCardProps = {
     label: string,
-    value: number
+    value: number,
+    variant?: "available" | "rented" | "maintenance"
 }
 
-export default function StatCard({ label, value }: StatCardProps) {
+export default function StatCard({ label, value, variant }: StatCardProps) {
     
     return (
         <dl className="stat-card">
@@ -13,7 +15,7 @@ export default function StatCard({ label, value }: StatCardProps) {
                     {label}
                 </dt>
 
-                <dd className="stat-card__value">
+                <dd className={`stat-card__value${variant ? ` stat-card__value--${variant}` : ""}`}>
                     {value}
                 </dd>
             </div>

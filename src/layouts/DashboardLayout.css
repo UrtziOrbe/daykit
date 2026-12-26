@@ -1,0 +1,24 @@
+.dashboard-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.dashboard-layout__main {
+    width: 100%;
+    max-width: var(--content-max-width);
+    padding: var(--content-padding);
+    margin-inline: auto;
+}
+
+@media (min-width: 1024px) {
+    .dashboard-layout {
+        flex-direction: row;
+    }
+
+    .dashboard-layout__main {
+        flex: 1;
+        min-width: 0;
+    }
+}
