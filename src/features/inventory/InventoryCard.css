@@ -46,9 +46,8 @@
 
 .inventory-card__stats {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-
     font-variant-numeric: tabular-nums;
 }
 
@@ -73,4 +72,10 @@
 
 .inventory-card__value--maintenance {
     color: var(--color-maintenance);
+}
+
+@media (min-width: 400px) {
+    .inventory-card__stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
 }

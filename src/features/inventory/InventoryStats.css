@@ -1,15 +1,104 @@
 .inventory-stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
 
-  gap: 16px;
-  margin-bottom: 24px;
+/* Mobile summary */
 
-  overflow-wrap: anywhere;
+@media (width < 768px) {
+    .inventory-stats {
+        --summary-available: #83d6a9;
+        --summary-rented: #93bdf0;
+        --summary-maintenance: #f5ad86;
+
+        padding: 16px;
+        background-color: var(--color-sidebar);
+        color: var(--color-sidebar-text);
+        border-radius: var(--radius-md);
+    }
+
+    .inventory-stats .stat-card {
+        padding: 0;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+    }
+
+    .inventory-stats > .stat-card:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .inventory-stats > .stat-card:not(:first-child) .stat-card__content {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 4px;
+    }
+
+    .inventory-stats > .stat-card:not(:first-child) .stat-card__value {
+        margin-top: 0;
+    }
+
+    .inventory-stats .stat-card__name {
+        color: #c5d6cd;
+        font-size: 0.75rem;
+        font-weight: 400;
+    }
+
+    .inventory-stats .stat-card__value {
+        color: var(--color-sidebar-text);
+    }
+
+    .inventory-stats .stat-card__value--available {
+        color: var(--summary-available);
+    }
+
+    .inventory-stats .stat-card__value--rented {
+        color: var(--summary-rented);
+    }
+
+    .inventory-stats .stat-card__value--maintenance {
+        color: var(--summary-maintenance);
+    }
+
+    .inventory-stats__distribution {
+        grid-column: 1 / -1;
+        display: flex;
+        height: 8px;
+        gap: 4px;
+    }
+
+    .inventory-stats__segment {
+        min-width: 0;
+        border-radius: 999px;
+    }
+
+    .inventory-stats__segment--available {
+        background-color: var(--summary-available);
+    }
+
+    .inventory-stats__segment--rented {
+        background-color: var(--summary-rented);
+    }
+
+    .inventory-stats__segment--maintenance {
+        background-color: var(--summary-maintenance);
+    }
+}
+
+@media (min-width: 768px) {
+    .inventory-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .inventory-stats__distribution {
+        display: none;
+    }
 }
 
 @media (min-width: 1024px) {
-  .inventory-stats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+    .inventory-stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
 }

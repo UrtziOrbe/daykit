@@ -33,3 +33,7 @@ export type InventoryStatsData = {
 }
 
 export type InventorySummary = Product & InventoryStatsData;
+
+export type StatusFilter = UnitStatus | "unavailable" | "";
+
+export type CategoryFilter = ProductCategory | "";

@@ -3,7 +3,9 @@ import type {
   UnitStatus,
   Product,
   InventorySummary,
-  InventoryStatsData
+  InventoryStatsData,
+  CategoryFilter,
+  StatusFilter
 } from "../../types/product";
 
 export function getTotalStock(
@@ -78,3 +80,30 @@ export function getInventoryStats(
     maintenanceStock: 0
   });
 }
+
+export function filterInventory(
+  inventorySummary: InventorySummary[],
+  search: string,
+  category: CategoryFilter,
+  status: StatusFilter
+): InventorySummary[] {
+  const normalizedSearch = search.trim().toLowerCase();
+
+  return inventorySummary.filter(product => {
+    const matchesSearch =
+      product.name.toLowerCase().includes(normalizedSearch);
+
+    const matchesCategory =
+      !category || product.category === category;
+
+    const matchesStatus =
+      !status ||
+      (status === "available" && product.availableStock > 0) ||
+      (status === "rented" && product.rentedStock > 0) ||
+      (status === "maintenance" && product.maintenanceStock > 0) ||
+      (status === "unavailable" && product.availableStock === 0);
+
+    return matchesSearch && matchesCategory && matchesStatus;
+  });
+}
+
