@@ -1,0 +1,56 @@
+.sort-header {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    font: inherit;
+    color: inherit;
+    white-space: nowrap;
+
+    transition: color var(--transition-fast);
+}
+
+.sort-header:hover {
+    color: var(--color-primary);
+}
+
+.sort-header__icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+
+    color: var(--color-text-muted);
+
+    transition:
+        transform var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.inventory-overview th[aria-sort] {
+    background-color: color-mix(
+        in srgb,
+        var(--color-primary) 10%,
+        var(--color-surface)
+    );
+
+    color: var(--color-primary);
+}
+
+.inventory-overview th[aria-sort] .sort-header__icon {
+    color: var(--color-accent);
+    stroke-width: 3;
+}
+
+.inventory-overview th[aria-sort="descending"] .sort-header__icon {
+    transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sort-header__icon {
+        transition: none;
+    }
+}

@@ -5,7 +5,9 @@ import type {
   InventorySummary,
   InventoryStatsData,
   CategoryFilter,
-  StatusFilter
+  StatusFilter,
+  SortField,
+  SortDirection
 } from "../../types/product";
 
 export function getTotalStock(
@@ -107,3 +109,18 @@ export function filterInventory(
   });
 }
 
+export function sortInventory(
+    inventorySummary: InventorySummary[],
+    sortField: SortField,
+    sortDirection: SortDirection
+): InventorySummary[] {
+    const direction = sortDirection === "asc" ? 1 : -1;
+
+    return inventorySummary.toSorted((a, b) => {
+        const comparison = sortField === "name"
+            ? a.name.localeCompare(b.name)
+            : a[sortField] - b[sortField];
+
+        return comparison * direction;
+    });
+}

@@ -3,7 +3,7 @@
 
   /* Colors */
   --color-primary: #21483b;
-  --color-accent: #f7b766;
+  --color-accent: #ffad4d;
   --color-accent-text: #203a31;
   --color-background: #f6f4eb;
   --color-surface: #ffffff;
@@ -20,6 +20,7 @@
   --color-maintenance: #a14c29;
   --color-unavailable: #96621e;
   --color-focus: #345f92;
+  --color-sort-active: #c66b16;
 
   --font-body: "Inter Variable", sans-serif;
 
@@ -52,6 +53,7 @@
   --color-maintenance: #f5ad86;
   --color-unavailable: #f7b766;
   --color-focus: #93bdf0;
+  --color-sort-active: var(--color-accent);
 
   --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.2);
 }

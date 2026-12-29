@@ -5,7 +5,8 @@ import {
     getInventorySummary,
     getStockByStatus,
     getTotalStock,
-    filterInventory
+    filterInventory,
+    sortInventory
 } from "./inventory.utils";
 
 import type {
@@ -15,7 +16,9 @@ import type {
     InventoryStatsData,
     InventorySummary,
     CategoryFilter,
-    StatusFilter
+    StatusFilter,
+    SortField,
+    SortDirection
 } from "../../types/product";
 
 const units: ProductUnit[] = [
@@ -139,6 +142,12 @@ type InventoryFilterTestCase = {
     search: string;
     category: CategoryFilter;
     status: StatusFilter;
+    expectedIds: string[];
+};
+
+type InventorySortTestCase = {
+    field: SortField;
+    direction: SortDirection;
     expectedIds: string[];
 };
 
@@ -544,3 +553,79 @@ describe("filterInventory", () => {
         expect(inventorySummary).toEqual(originalInventory);
     });
 })
+
+describe("sortInventory", () => {
+    it.each<InventorySortTestCase>([
+        {
+            field: "name",
+            direction: "asc",
+            expectedIds: ["p003", "p005", "p004", "p001", "p002"],
+        },
+        {
+            field: "name",
+            direction: "desc",
+            expectedIds: ["p002", "p001", "p004", "p005", "p003"],
+        },
+        {
+            field: "dailyPrice",
+            direction: "asc",
+            expectedIds: ["p004", "p002", "p003", "p005", "p001"],
+        },
+        {
+            field: "dailyPrice",
+            direction: "desc",
+            expectedIds: ["p001", "p005", "p003", "p002", "p004"],
+        },
+        {
+            field: "totalStock",
+            direction: "asc",
+            expectedIds: ["p005", "p002", "p003", "p004", "p001"],
+        },
+        {
+            field: "totalStock",
+            direction: "desc",
+            expectedIds: ["p001", "p002", "p003", "p004", "p005"],
+        },
+        {
+            field: "availableStock",
+            direction: "asc",
+            expectedIds: ["p003", "p004", "p005", "p001", "p002"],
+        },
+        {
+            field: "availableStock",
+            direction: "desc",
+            expectedIds: ["p002", "p001", "p003", "p004", "p005"],
+        },
+    ])("sorts products by $field in $direction order", ({
+        field,
+        direction,
+        expectedIds,
+    }) => {
+        const result = sortInventory(
+            inventorySummary,
+            field,
+            direction
+        );
+
+        expect(result.map(product => product.id)).toEqual(expectedIds);
+    });
+
+    it("returns an empty array when inventory is empty", () => {
+        const result = sortInventory([], "name", "asc");
+
+        expect(result).toEqual([]);
+    });
+
+    it("returns a new array without mutating the inventory", () => {
+        const originalInventory = structuredClone(inventorySummary);
+
+        const result = sortInventory(
+            inventorySummary,
+            "dailyPrice",
+            "asc"
+        );
+
+        expect(result).not.toBe(inventorySummary);
+        expect(inventorySummary).toEqual(originalInventory);
+    });
+});

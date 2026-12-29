@@ -37,3 +37,16 @@ export type InventorySummary = Product & InventoryStatsData;
 export type StatusFilter = UnitStatus | "unavailable" | "";
 
 export type CategoryFilter = ProductCategory | "";
+
+export type SortField =
+    | "name"
+    | "dailyPrice"
+    | "totalStock"
+    | "availableStock";
+
+export type SortDirection = "asc" | "desc";
+
+export type InventorySort = {
+    field: SortField;
+    direction: SortDirection;
+};

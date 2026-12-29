@@ -1,8 +1,21 @@
-import type { InventorySummary, StatusFilter, CategoryFilter } from "../../types/product";
 import { useState } from "react";
-import InventoryCard from "./InventoryCard";
+
 import "./InventoryOverview.css";
-import { filterInventory } from "./inventory.utils";
+import InventoryCard from "./InventoryCard";
+import SortHeader from "./SortHeader";
+
+import type { 
+    InventorySummary,
+    StatusFilter,
+    CategoryFilter,
+    SortField,
+    SortDirection,
+    InventorySort
+} from "../../types/product";
+
+import { filterInventory, sortInventory } from "./inventory.utils";
+
+
 
 type InventoryOverviewProps = {
     inventorySummary: InventorySummary[];
@@ -14,6 +27,29 @@ export default function InventoryOverview({
     const [search, setSearch] = useState("");
     const [category, setCategory] = useState<CategoryFilter>("");
     const [status, setStatus] = useState<StatusFilter>("");
+    const [sorting, setSorting] = useState<InventorySort>({
+        field: "name",
+        direction: "asc",
+    });
+
+    function handleSort(field: SortField) {
+        setSorting(previous => ({
+            field,
+            direction:
+                previous.field === field && previous.direction === "asc"
+                    ? "desc"
+                    : "asc",
+        }));
+    }
+
+    function handleMobileSort(value: string) {
+        const [field, direction] = value.split(":") as [
+            SortField,
+            SortDirection
+        ];
+
+        setSorting({ field, direction });
+    }
 
     const inventoryFiltered = filterInventory(
         inventorySummary,
@@ -22,7 +58,13 @@ export default function InventoryOverview({
         status
     );
 
-    const hasMatches = inventoryFiltered.length > 0;
+    const inventorySorted = sortInventory(
+        inventoryFiltered,
+        sorting.field,
+        sorting.direction
+    );
+
+    const hasMatches = inventorySorted.length > 0;
 
     function clearFilters() {
         setSearch("");
@@ -42,7 +84,7 @@ export default function InventoryOverview({
                         className="inventory-overview__counter"
                         aria-live="polite"
                     >
-                        Showing {inventoryFiltered.length} of{" "}
+                        Showing {inventorySorted.length} of{" "}
                         {inventorySummary.length} products
                     </p>
                 </div>
@@ -83,6 +125,22 @@ export default function InventoryOverview({
                         <option value="unavailable">Unavailable</option>
                     </select>
 
+                    <select
+                        className="inventory-overview__sort"
+                        aria-label="Sort products"
+                        value={`${sorting.field}:${sorting.direction}`}
+                        onChange={e => handleMobileSort(e.target.value)}
+                    >
+                        <option value="name:asc">Name: A–Z</option>
+                        <option value="name:desc">Name: Z–A</option>
+                        <option value="dailyPrice:asc">Price: Low to high</option>
+                        <option value="dailyPrice:desc">Price: High to low</option>
+                        <option value="totalStock:asc">Total: Low to high</option>
+                        <option value="totalStock:desc">Total: High to low</option>
+                        <option value="availableStock:asc">Available: Low to high</option>
+                        <option value="availableStock:desc">Available: High to low</option>
+                    </select>
+
                     <button
                         type="button"
                         className="inventory-overview__clear"
@@ -104,7 +162,7 @@ export default function InventoryOverview({
             ) : (
                 <>
                     <div className="inventory-overview__cards">
-                        {inventoryFiltered.map(product => (
+                        {inventorySorted.map(product => (
                             <InventoryCard
                                 key={product.id}
                                 product={product}
@@ -116,18 +174,46 @@ export default function InventoryOverview({
                         <table aria-label="Inventory overview">
                             <thead>
                                 <tr>
-                                    <th scope="col">Product</th>
+                                    <SortHeader
+                                        label="Product"
+                                        field="name"
+                                        activeField={sorting.field}
+                                        direction={sorting.direction}
+                                        onSort={handleSort}
+                                    />
+
                                     <th scope="col">Category</th>
-                                    <th scope="col">Price/day</th>
-                                    <th scope="col">Total</th>
-                                    <th scope="col">Available</th>
+
+                                    <SortHeader
+                                        label="Price/day"
+                                        field="dailyPrice"
+                                        activeField={sorting.field}
+                                        direction={sorting.direction}
+                                        onSort={handleSort}
+                                    />
+
+                                    <SortHeader
+                                        label="Total"
+                                        field="totalStock"
+                                        activeField={sorting.field}
+                                        direction={sorting.direction}
+                                        onSort={handleSort}
+                                    />
+
+                                    <SortHeader
+                                        label="Available"
+                                        field="availableStock"
+                                        activeField={sorting.field}
+                                        direction={sorting.direction}
+                                        onSort={handleSort}
+                                    />
+
                                     <th scope="col">Rented</th>
                                     <th scope="col">Maintenance</th>
                                 </tr>
                             </thead>
-
                             <tbody>
-                                {inventoryFiltered.map(product => (
+                                {inventorySorted.map(product => (
                                     <tr key={product.id}>
                                         <th scope="row">
                                             {product.name}
